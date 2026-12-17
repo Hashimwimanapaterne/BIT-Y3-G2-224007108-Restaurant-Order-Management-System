@@ -101,9 +101,3 @@ classproject/
 ├── schema.sql
 └── seed.sql
 ```
-
-## Known limitations
-
-- To preserve the requested four-entity model, an order contains only a total amount; it has no menu-item association, line items, or quantities. Kitchen status is tracked per order.
-- Sales are the sum of non-cancelled order totals dated today. They are operational recorded totals, not a payment ledger.
-- The project is intended for local coursework. It does not include HTTPS termination, backups automation, audit history, rate limiting, or production secrets management.
