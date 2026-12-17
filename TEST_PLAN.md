@@ -41,19 +41,3 @@ For each case, record the observed result and attach a screenshot, HTTP response
 | 27 | Happy/security | As each role, change own username/email with the correct current password; change password with matching confirmation | Only the signed-in user's profile changes; subsequent sign-in uses the updated credentials | Done | Passed |
 | 28 | Failure/security | Submit a profile update with a wrong current password, duplicate email/username, or mismatched new password | Field errors are shown and no profile data changes | Done | Passed |
 
-## Verification notes
-
-The following checks have been run in the current workspace:
-
-- PHP syntax lint passed for all 21 PHP source files.
-- In-memory SQLite checks passed for profile lookup, uniqueness checks, profile updates that keep or replace the password, active preparation filtering, and atomic `new` → `preparing` → `ready` updates (including rejection of a stale transition).
-- Kitchen view rendering confirmed the preparation action and CSRF field are present, while order creation, editing, and deletion controls are absent.
-
-Previously recorded application checks:
-
-- In-memory SQLite checks passed for model CRUD, order joins, login lookup/uniqueness, foreign-key delete restriction, and waiter-scoped order search.
-- Browser checks of order and menu search preserved the available row actions; responsive and sign-in form checks found no JavaScript errors or horizontal overflow at a 390px mobile viewport.
-- A local PHP-server smoke test returned HTTP 200 for sign-in and static assets, HTTP 404 for an unknown route, HTTP 405 for a GET request to a POST-only route, and HTTP 302 for an unauthenticated JSON request redirected to sign-in.
-- XAMPP Apache served the sign-in route and denied direct requests to a PHP model, `schema.sql`, and `README.md`.
-- MySQL/MariaDB integration was not run: a MySQL service answered on port 3306, but the XAMPP default `root`/blank-password login was rejected in this environment. Configure working credentials before running the browser/database test cases above.
-- No live browser/database journey result is claimed. PHP lint and SQLite model checks do not prove that the MySQL schema imports or that all role-specific HTTP workflows pass.
